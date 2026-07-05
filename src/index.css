@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  BASE                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --acid: #ccff00;
+    --ink: #0a0a0a;
+    --paper: #f4f4f0;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    /* Lenis drives smooth scroll; keep native smooth off to avoid conflict. */
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+    margin: 0;
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  ::selection {
+    background: var(--acid);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Hide the native cursor only on precise pointers; touch keeps default. */
+  @media (hover: hover) and (pointer: fine) {
+    body.custom-cursor,
+    body.custom-cursor * {
+      cursor: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  COMPONENTS / UTILITIES                                            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Editorial section number, e.g. 01 / 02 / 03 */
+  .section-index {
+    @apply font-mono text-sm tracking-widest text-smoke uppercase;
+  }
+
+  .hairline {
+    @apply border-white/15;
+  }
+
+  /* Sharp, brutalist button. */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4
+           font-mono text-xs uppercase tracking-[0.2em] border transition-colors
+           duration-300 select-none;
+  }
+
+  .btn-primary {
+    @apply bg-acid text-ink border-acid hover:bg-transparent hover:text-acid;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-paper border-paper/40 hover:bg-paper hover:text-ink hover:border-paper;
+  }
+}
+
+@layer utilities {
+  .container-edge {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14;
+  }
+
+  /* Film-grain overlay applied to the whole page for that "expensive" feel. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1.5px currentColor;
+    color: transparent;
+  }
+
+  /* Hide scrollbars on horizontal carousels while keeping scroll. */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  ACCESSIBILITY — respect reduced-motion preferences               */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
